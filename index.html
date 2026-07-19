@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Sets Quiz - የሴቶች መሠረታዊ ፅንሰ-ሀሳቦች</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Amharic supporting fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f7ff',
+                            100: '#ebf0ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .correct-animate {
+            animation: pulse-green 1s infinite alternate;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Navigation / Header Bar -->
+    <header class="bg-gradient-to-r from-brand-900 to-indigo-950 text-white shadow-md sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600/30 p-2 rounded-lg border border-blue-400/20">
+                    <i class="fa-solid fa-calculator text-2xl text-blue-400"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight">Set Theory Assessment Hub</h1>
+                    <p class="text-xs text-blue-200">የሴቶች (Sets) መሠረታዊ ፅንሰ-ሀሳቦች አጠቃላይ መመዘኛ</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <span class="bg-indigo-800/60 px-3 py-1.5 rounded-full border border-indigo-700/50 flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 inline-block animate-ping"></span>
+                    <span id="user-display" class="font-medium text-indigo-100">Ready to Start</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Work Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 flex flex-col justify-start">
+        
+        <!-- Student Registration / Entry Screen -->
+        <section id="registration-panel" class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 md:p-10 max-w-2xl mx-auto my-auto w-full transition-all duration-300">
+            <div class="text-center mb-8">
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Exam Registry</span>
+                <h2 class="text-3xl font-black text-slate-900 mt-3">Examinee Identification</h2>
+                <p class="text-slate-500 mt-2 text-sm">Please register your active academic credentials to initiate the Set Theory Exam.</p>
+                <p class="text-slate-400 text-xs mt-1 font-semibold">እባክዎ ፈተናውን ለመጀመር ሙሉ ስምዎን እና መለያ ቁጥርዎን ያስገቡ።</p>
+            </div>
+
+            <!-- Custom alert modal container inside viewport (replaces browser alerts) -->
+            <div id="error-alert" class="hidden mb-6 p-4 bg-rose-50 border-l-4 border-rose-500 rounded-r-lg text-rose-800 text-sm flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-lg mt-0.5"></i>
+                <div>
+                    <p class="font-bold">Missing Information / መረጃ ጎድሏል</p>
+                    <p id="alert-text">Please provide valid credentials to continue.</p>
+                </div>
+            </div>
+
+            <form id="entry-form" onsubmit="event.preventDefault(); startQuiz();" class="space-y-6">
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">Full Name / ሙሉ ስም <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="student-name" required placeholder="e.g. Almaz Kebede" class="pl-10 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-id" class="block text-sm font-bold text-slate-700 mb-1">Student ID Number / የተማሪ መለያ ቁጥር <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <i class="fa-solid fa-id-card"></i>
+                        </span>
+                        <input type="text" id="student-id" required placeholder="e.g. SET/4021/18" class="pl-10 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-xl p-4 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+                    <p class="font-bold mb-1"><i class="fa-solid fa-circle-info"></i> Exam Rules / የፈተና መመሪያዎች:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>The exam contains exactly <strong>60 items</strong> (8 matching, 10 true/false, 7 blanks, 35 multiple choice).</li>
+                        <li><strong>Instant feedback</strong> occurs for every selection, locking the selection and explaining correctness immediately.</li>
+                        <li>Scores will be available instantly upon completing the 60 questions and can be emailed to your supervisor.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-lg">
+                    <span>Initialize Assessment</span>
+                    <i class="fa-solid fa-circle-play"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Main Quiz Dashboard (Interactive Mode) -->
+        <section id="quiz-container" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6 w-full flex-grow items-stretch my-4">
+            
+            <!-- Left Side-Bar Progress Map Tracker (Responsive Drawer/Layout) -->
+            <aside class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-4 lg:col-span-1 flex flex-col max-h-[75vh] lg:max-h-none">
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-bold text-slate-500 tracking-wider uppercase">Your Progress</span>
+                        <span id="score-fraction" class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">0/60 Correct</span>
+                    </div>
+                    <!-- Combined progress indicator bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
+                        <div id="progress-indicator-correct" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+                        <div id="progress-indicator-incorrect" class="bg-rose-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-semibold">
+                        <span id="pct-label">0% Completed</span>
+                        <span>60 Questions Total</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Grid Matrix -->
+                <div class="flex-grow overflow-y-auto custom-scrollbar pr-1">
+                    <p class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-tight">Question Navigator</p>
+                    <div id="matrix-grid" class="grid grid-cols-6 gap-2">
+                        <!-- Filled programmatically with 60 numbers -->
+                    </div>
+                </div>
+
+                <!-- Color legend markers -->
+                <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[10px] font-semibold text-slate-500">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500 rounded"></span> Correct</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-rose-500 rounded"></span> Incorrect</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-400 rounded"></span> Skipped / Back</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-blue-600 rounded"></span> Active</div>
+                </div>
+            </aside>
+
+            <!-- Center Stage Question Panel -->
+            <article class="lg:col-span-3 flex flex-col justify-between bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 min-h-[500px]">
+                
+                <!-- Question Top Details Block -->
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <span id="question-index-badge" class="bg-brand-900 text-white font-extrabold px-3 py-1.5 rounded-lg text-sm tracking-wide">Q-1</span>
+                        <span id="question-category-badge" class="bg-blue-50 text-blue-700 text-xs font-extrabold px-2.5 py-1.5 rounded-lg border border-blue-100 uppercase tracking-wider">Matching Series</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-slate-400"></i>
+                        <span id="question-score-status" class="text-xs font-bold text-slate-400">Locked on Answer</span>
+                    </div>
+                </div>
+
+                <!-- Question Core Body -->
+                <div class="flex-grow flex flex-col justify-center">
+                    <div id="question-text-container" class="space-y-4 mb-6">
+                        <!-- Injected programmatically (supports English and Amharic) -->
+                    </div>
+
+                    <!-- Dynamic SVG / Visual representation for Venn Diagram Questions -->
+                    <div id="venn-diagram-container" class="hidden flex justify-center py-4 bg-slate-50 rounded-xl mb-6 border border-slate-200">
+                        <!-- Canvas / SVG representation of sets drawn on demand -->
+                    </div>
+
+                    <!-- Interactive Options & Input block -->
+                    <div id="options-panel" class="space-y-3 mb-6">
+                        <!-- Interactive components based on active question model type -->
+                    </div>
+
+                    <!-- Live Instant Feedback Container (Initially Hidden) -->
+                    <div id="feedback-panel" class="hidden animate-fade-in bg-slate-50 border rounded-2xl p-5 mb-6 shadow-sm">
+                        <!-- Bilingual explanation markup goes here -->
+                    </div>
+                </div>
+
+                <!-- Core Action Navigation Buttons -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-100">
+                    <button id="btn-back" onclick="previousQuestion()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 border border-slate-200">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    
+                    <div class="flex flex-col sm:flex-row w-full sm:w-auto items-center gap-3">
+                        <button id="btn-skip" onclick="skipQuestion()" class="w-full sm:w-auto bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 border border-amber-200">
+                            <span>Skip Question</span>
+                            <i class="fa-solid fa-angles-right"></i>
+                        </button>
+                        
+                        <button id="btn-next" onclick="nextQuestion()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-3.5 rounded-xl shadow hover:shadow-md transition flex items-center justify-center gap-2">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <button id="btn-submit" onclick="triggerQuizCompletion()" class="hidden w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold px-10 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                            <span>Finalize & Submit Exam</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Teacher Dashboard / Results Analytics Portal -->
+        <section id="results-panel" class="hidden bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 md:p-10 max-w-4xl mx-auto w-full transition-all duration-300">
+            <div class="text-center mb-8 border-b border-slate-100 pb-6">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Exam Results Analytics</span>
+                <h2 class="text-3xl font-black text-slate-900 mt-2">Comprehensive Performance Scorecard</h2>
+                <p class="text-slate-500 text-sm mt-1">Grade details and analytical summary generated on submission.</p>
+                <p class="text-slate-400 text-xs mt-0.5">የፈተና ውጤት ትንተና እና ማጠቃለያ ማሳያ።</p>
+            </div>
+
+            <!-- Dashboard Analytics Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Circular Score Indicator SVG Chart -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center justify-center text-center">
+                    <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-3">Overall Performance</p>
+                    <div class="relative w-36 h-36 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="72" cy="72" r="60" stroke="#f1f5f9" stroke-width="12" fill="transparent" />
+                            <circle id="score-ring" cx="72" cy="72" r="60" stroke="#10b981" stroke-width="12" fill="transparent" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center justify-center">
+                            <span id="chart-score-fraction" class="text-3xl font-black text-slate-800">0/60</span>
+                            <span id="chart-score-pct" class="text-sm font-bold text-emerald-600">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Details Card -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-4">Student Credentials</p>
+                        <div class="space-y-3">
+                            <div>
+                                <span class="text-xs text-slate-400 font-semibold uppercase">Examinee Name:</span>
+                                <p id="result-student-name" class="font-extrabold text-slate-800 text-lg leading-tight">-</p>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 font-semibold uppercase">Student ID Number:</span>
+                                <p id="result-student-id" class="font-bold text-slate-700 text-sm tracking-wide">-</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 mt-4 flex items-center gap-2">
+                        <span id="result-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Checking...</span>
+                    </div>
+                </div>
+
+                <!-- Stat Summary Card -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-4">Answering Efficiency</p>
+                        <div class="space-y-2 text-sm font-bold text-slate-600">
+                            <div class="flex justify-between">
+                                <span>Correct Answers:</span>
+                                <span id="stat-correct" class="text-emerald-600">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Incorrect Answers:</span>
+                                <span id="stat-incorrect" class="text-rose-600">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Skipped Questions:</span>
+                                <span id="stat-skipped" class="text-amber-600">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Direct action email sender system button -->
+                    <button onclick="sendScoreEmail()" class="w-full mt-4 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Email Result to Teacher</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explanatory Email Information Notice -->
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex gap-3 items-start mb-8 text-blue-900 text-sm">
+                <i class="fa-solid fa-circle-info text-xl mt-0.5 text-blue-500"></i>
+                <div>
+                    <p class="font-bold">Automated Notification System / የውጤት መላኪያ ሥርዓት</p>
+                    <p class="text-xs mt-0.5 leading-relaxed">
+                        To submit your verified score card to the supervisor’s database, click the <strong>"Email Result to Teacher"</strong> button. This will format a secure transmission mail targeting <strong>mesayferedegn2@gmail.com</strong> with your credentials, performance metrics, and question list.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action buttons at the bottom of result dashboard -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-8 py-3 rounded-xl transition flex items-center justify-center gap-2 border border-slate-200">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>Restart Examination</span>
+                </button>
+                <button id="btn-toggle-dashboard" onclick="toggleTeacherConsole()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-8 py-3 rounded-xl transition flex items-center justify-center gap-2 border border-indigo-200">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Show Question Matrix Review</span>
+                </button>
+            </div>
+
+            <!-- Detailed Question-by-Question Matrix Table Review (Expandable Console) -->
+            <div id="teacher-console" class="hidden mt-10 pt-8 border-t border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-database text-indigo-600"></i>
+                    <span>Full Academic Grading Audit</span>
+                </h3>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full border-collapse text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-600 uppercase font-extrabold tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="p-4">Item #</th>
+                                <th class="p-4">Content Type</th>
+                                <th class="p-4">Your Response</th>
+                                <th class="p-4">Correct Key</th>
+                                <th class="p-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body" class="divide-y divide-slate-200 text-slate-700">
+                            <!-- Injected programmatically dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Layout Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-[10px] sm:text-xs border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>&copy; 2026 Set Theory Learning and Assessment Suite. Designed for Instructional Excellence.</p>
+            <p>Target Mail Host: <span class="font-mono text-blue-400">mesayferedegn2@gmail.com</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Global State Variables
+        let studentName = "";
+        let studentID = "";
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(60).fill(null); // stores index/string answers
+        let questionStatuses = Array(60).fill('unvisited'); // 'unvisited', 'skipped', 'correct', 'incorrect'
+        let attemptsCount = Array(60).fill(0); // Tracks locked/answered states
+
+        // Core 60 Question Database (Matching, True/False, Blank Fill, Multiple Choice, Venn Diagrams)
+        const quizDatabase = [
+            // ================= 8 MATCHING ITEMS (Q1 - Q8) =================
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>A collection of well-defined objects</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>በትክክል የተገለጹ (well-defined) ነገሮች ወይም ቁሶች ስብስብ</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "A set",
+                explanationEn: "According to Basic Concepts of Sets Notes.docx Section 1.1, a set is mathematically defined as a collection of well-defined objects.",
+                explanationAm: "በ Basic Concepts of Sets Notes.docx ክፍል 1.1 መሠረት፣ ሴት (Set) ማለት በትክክል የተገለጹ (well-defined) ነገሮች ወይም ቁሶች ስብስብ ማለት ነው።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct description: <strong>The individual objects within a set</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው መግለጫ ጋር አዛምድ፦ <strong>በአንድ ሴት ውስጥ የሚገኙት ነጠላ ነገሮች ወይም አካላት</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "Elements",
+                explanationEn: "Section 1.1 states that individual objects belonging to a set are referred to as members or elements of the set.",
+                explanationAm: "ክፍል 1.1 እንደሚገልጸው፣ በሴት ውስጥ የሚገኙት ነጠላ ነገሮች የሴቱ አባላት (elements/members) ይባላሉ።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>A set which does not contain any elements</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>ምንም አይነት አባል ወይም አካል የሌለው ሴት</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "An empty set",
+                explanationEn: "According to Section 1.4, a set with zero elements is called an empty set or null set, represented by {} or Ø.",
+                explanationAm: "በክፍል 1.4 መሠረት፣ ምንም ዓይነት አባል የሌለው ሴት ባዶ ሴት (empty set/null set) ተብሎ ይጠራል፤ ምልክቱም {} ወይም Ø ነው።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>Two non-empty sets that contain exactly the same elements</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>ሁለት ባዶ ያልሆኑና በትክክል አንድ አይነት አባላት ያሏቸው ሴቶች</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "Equal sets",
+                explanationEn: "According to Section 2.1, equal sets (A = B) contain exactly the same objects, regardless of their visual order.",
+                explanationAm: "በክፍል 2.1 መሠረት፣ ሁለት ባዶ ያልሆኑ ሴቶች A እና B በትክክል አንድ አይነት አባላት ካሏቸው እኩል ሴቶች (Equal sets) ይባላሉ።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>Two sets that have the exact same number of elements</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>እኩል የሆኑ የአባላት ቁጥር (number of elements/cardinality) ያላቸው ሁለት ሴቶች</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "Equivalent sets",
+                explanationEn: "Section 2.2 states that sets with identical numerical cardinalities are equivalent sets (written as A ↔ B).",
+                explanationAm: "ክፍል 2.2 እንደሚገልጸው፣ ሁለት ሴቶች እኩል የአባላት ብዛት ካሏቸው ተመጣጣኝ ሴቶች (Equivalent sets፣ A ↔ B) ይባላሉ።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>A set whose elements are all entirely contained within another set</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>በውስጡ የሚገኝ ማንኛውም አባል በሌላ ሴት ውስጥም የሚገኝ ከሆነ</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "A subset",
+                explanationEn: "Section 2.3 notes that if every element of set A is also an element of set B, then A is a subset of B (A ⊆ B).",
+                explanationAm: "በክፍል 2.3 መሠረት፣ በሴት A ውስጥ የሚገኝ ማንኛውም አባል በሴት B ውስጥም የሚገኝ ከሆነ፣ A የ B ንዑስ ሴት (subset፣ A ⊆ B) ይባላል።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>A subset A of B where set B contains at least one extra element not found in A</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>A የ B ንዑስ ሴት ሆኖ ነገር ግን ሴት B ቢያንስ አንድ በሴት A ውስጥ የሌለ ተጨማሪ አባል ሲኖረው</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "A proper subset",
+                explanationEn: "Section 2.4 states that A is a proper subset of B (A ⊂ B) if B has at least one unique element that is not present in A.",
+                explanationAm: "በክፍል 2.4 መሠረት፣ A የ B ንዑስ ሴት ሆኖ ነገር ግን B ቢያንስ አንድ በ A ውስጥ የሌለ ተጨማሪ አባል ካለው፣ A የ B ትክክለኛ ንዑስ ሴት (proper subset፣ A ⊂ B) ይባላል።"
+            },
+            {
+                type: "matching",
+                section: "Matching Part",
+                points: 1,
+                questionEn: "Match the following term to its correct definition: <strong>A visual tool that represents sets and their elements inside circles, mapping out logical relations</strong>.",
+                questionAm: "የሚከተለውን ቃል ከትክክለኛው ትርጉም ጋር አዛምድ፦ <strong>ሴቶችን እና አባላቶቻቸውን በክበብ ውስጥ በማሳየት በመካከላቸው ያለውን ግንኙነት ለመግለጽ የሚያገለግል ምስላዊ መግለጫ</strong>።",
+                options: ["A set", "Elements", "An empty set", "Equal sets", "Equivalent sets", "A subset", "A proper subset", "A Venn diagram"],
+                correctAnswer: "A Venn diagram",
+                explanationEn: "Section 2.5 defines a Venn diagram as a visual representation using closed curves (typically circles) to demonstrate structural logical relations between sets.",
+                explanationAm: "በክፍል 2.5 መሠረት፣ የቬን ዲያግራም ማለት ሴቶችን እና አባላቶቻቸውን በክበብ ውስጥ በማሳየት በመካከላቸው ያለውን አመክንዮአዊ ግንኙነት ለመግለጽ የሚያገለግል ምስላዊ መግለጫ ነው።"
+            },
+
+            // ================= 10 TRUE / FALSE ITEMS (Q9 - Q18) =================
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: All equivalent sets are equal sets.",
+                questionAm: "እውነት ወይም ሐሰት፦ ሁሉም ተመጣጣኝ ሴቶች እኩል ሴቶች ናቸው።",
+                correctAnswer: "False",
+                explanationEn: "Equivalent sets only require equal quantities of elements. Equal sets require identical elements. (e.g. {1,2} and {a,b} are equivalent but not equal).",
+                explanationAm: "ተመጣጣኝ ሴቶች እኩል የአባላት ብዛት ብቻ ነው የሚፈልጉት። እኩል ሴቶች ግን ተመሳሳይ አባላት መያዝ አለባቸው። ስለዚህ ሁሉም ተመጣጣኝ ሴቶች እኩል ሊሆኑ አይችሉም።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: All equal sets are equivalent sets.",
+                questionAm: "እውነት ወይም ሐሰት፦ ሁሉም እኩል ሴቶች ተመጣጣኝ ሴቶች ናቸው።",
+                correctAnswer: "True",
+                explanationEn: "Equal sets contain exactly the same elements, which implies they naturally share the exact same count of elements.",
+                explanationAm: "እኩል ሴቶች በትክክል አንድ አይነት አባላት ያሏቸው በመሆኑ፣ የአባላቶቻቸው ብዛትም እኩል ስለሚሆን ሁልጊዜም ተመጣጣኝ ናቸው።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: The empty set Ø is a subset of every set.",
+                questionAm: "እውነት ወይም ሐሰት፦ ባዶ ሴት (Ø) የማንኛውም ሴት ንዑስ ሴት ነው።",
+                correctAnswer: "True",
+                explanationEn: "By mathematical convention and Section 2.3, the empty set contains no elements, so the condition 'every element of Ø is in set A' holds vacuously.",
+                explanationAm: "በሂሳብ ህግ እና በክፍል 2.3 መሠረት፣ ባዶ ሴት የማንኛውም ሴት ንዑስ ሴት (Ø ⊆ A) ተብሎ ይወሰዳል።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: Every set is a proper subset of itself.",
+                questionAm: "እውነት ወይም ሐሰት፦ ማንኛውም ሴት የራሱ ትክክለኛ ንዑስ ሴት (proper subset) ነው።",
+                correctAnswer: "False",
+                explanationEn: "By definition, a proper subset A of B requires B to contain at least one element not present in A. A set cannot have an extra element than itself.",
+                explanationAm: "ለትክክለኛ ንዑስ ሴትነት (proper subset)፣ ሁለተኛው ሴት ቢያንስ አንድ ተጨማሪ አባል ሊኖረው ይገባል። ማንኛውም ሴት ከራሱ የበለጠ ተጨማሪ አባል ሊኖረው ስለማይችል የራሱ ትክክለኛ ንዑስ ሴት ሊሆን አይችልም።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: If a ∉ A, then a is an element of A.",
+                questionAm: "እውነት ወይም ሐሰት፦ a ∉ A ከሆነ፣ a የሴት A አባል ነው ማለት ነው።",
+                correctAnswer: "False",
+                explanationEn: "The symbol ∉ denotes 'is not an element of'. Therefore, a ∉ A explicitly means a is NOT an element of set A.",
+                explanationAm: "∉ የሚለው ምልክት 'የሴቱ አባል አይደለም' ማለት ነው። ስለዚህ a ∉ A ማለት a የሴት A አባል አይደለም ማለት ነው።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: The elements of a set must always be written in a specific numerical or alphabetical order.",
+                questionAm: "እውነት ወይም ሐሰት፦ በአንድ ሴት ውስጥ የሚገኙ አባላት ሁልጊዜም በፊደል ወይም በቁጥር ቅደም-ተከተል መጻፍ አለባቸው።",
+                correctAnswer: "False",
+                explanationEn: "Section 1.2 explains that elements are separated by commas and listed without regard to spatial or logical order.",
+                explanationAm: "በክፍል 1.2 መሠረት፣ አባላት በቅንፍ ውስጥ ያለ ምንም ቅደም-ተከተል ወይም ተርታ ሳይጠበቅ ሊዘረዘሩ ይችላሉ።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: The union of A and B, A ∪ B, includes elements that are in both A and B.",
+                questionAm: "እውነት ወይም ሐሰት፦ የ A እና B ውህደት (A ∪ B) በሁለቱም ሴቶች ውስጥ የሚገኙትን አባላት ያካትታል።",
+                correctAnswer: "True",
+                explanationEn: "The union A ∪ B gathers elements belonging to A, to B, or to both. Thus, elements in both are logically included.",
+                explanationAm: "የሁለት ሴቶች ውህደት (A ∪ B) በ A ወይም በ B ወይም በሁለቱም ውስጥ ያሉትን ሁሉንም አባላት ስለሚይዝ፣ በጋራ የያዟቸውን አባላትም ያካትታል።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: The empty set is accurately represented by the notation {Ø}.",
+                questionAm: "እውነት ወይም ሐሰት፦ ባዶ ሴት በምልክት ሲገለጽ {Ø} ተብሎ በትክክል መጻፍ ይችላል።",
+                correctAnswer: "False",
+                explanationEn: "{Ø} represents a set containing one element (the empty set). The empty set is denoted by either {} or Ø, but never combined nested as {Ø}.",
+                explanationAm: "{Ø} ማለት ባዶ ሴትን እንደ አባል የያዘ ሌላ ሴት ማለት ነው (ብዛቱ 1 ነው)። ባዶ ሴት የሚወከለው በ {} ወይም በ Ø ብቻ ነው።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: Capital letters are typically used to denote sets, while lowercase letters are used to represent elements.",
+                questionAm: "እውነት ወይም ሐሰት፦ ሴቶችን ለመወከል ትላልቅ ፊደላት (A, B, C...) ጥቅም ላይ የሚውሉ ሲሆን፣ አባላትን ለመወከል ደግሞ ትናንሽ ፊደላት ጥቅም ላይ ይውላሉ።",
+                correctAnswer: "True",
+                explanationEn: "This complies with the standardized notation rules of set notation detailed in Section 1.2 of the lecture notes.",
+                explanationAm: "ይህ በክፍል 1.2 በተገለጸው መደበኛ የሴት ስያሜዎችና ህጎች መሠረት ትክክለኛ አጠቃቀም ነው።"
+            },
+            {
+                type: "true_false",
+                section: "True or False Part",
+                points: 1,
+                questionEn: "True or False: If A = {1, 2, 3} and B = {3, 2, 1}, then A ≠ B.",
+                questionAm: "እውነት ወይም ሐሰት፦ A = {1, 2, 3} እና B = {3, 2, 1} ከሆኑ፣ A ≠ B ማለት ነው።",
+                correctAnswer: "False",
+                explanationEn: "Since both sets contain the exact same elements (1, 2, and 3), they are equal (A = B) despite the elements being listed in a different order.",
+                explanationAm: "ሁለቱም ሴቶች ተመሳሳይ አባላትን (1፣ 2 እና 3) የያዙ በመሆናቸው፣ በቅደም-ተከተል መለያየታቸው ሳይታይ እኩል ሴቶች ናቸው (A = B)።"
+            },
+
+            // ================= 7 FILL IN THE BLANK ITEMS (Q19 - Q25) =================
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "The symbol used to denote that an object is <strong>not</strong> an element of a set is <span class='font-mono bg-slate-100 px-2 py-0.5 rounded'>∉</span>. (Type '∉' or 'not in')",
+                questionAm: "አንድ አካል የአንድ ሴት አባል <strong>እንዳልሆነ</strong> ለመግለጽ የምንጠቀምበት ምልክት ________ ነው። ('∉' ወይም 'not in' ብለው ይፃፉ)",
+                correctAnswer: "∉",
+                altAnswers: ["not in", "notin", "/notin"],
+                explanationEn: "Section 1.3 defines '∉' (not an element of) as the formal notation stating an item does not belong to a specific set.",
+                explanationAm: "ክፍል 1.3 እንደሚያሳየው፣ '∉' የአባል አለመሆን መግለጫ ምልክት ነው።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "If A = {a, b, c} and B = {1, 2, 3}, then A and B are ________ sets because they have the same size. (Hint: starts with 'e')",
+                questionAm: "A = {a, b, c} እና B = {1, 2, 3} ከሆኑ፣ ሁለቱም እኩል የአባላት ቁጥር ስላላቸው ________ ሴቶች ይባላሉ።",
+                correctAnswer: "equivalent",
+                altAnswers: ["equivalent sets", "ተመጣጣኝ", "ተመጣጣኝ ሴቶች"],
+                explanationEn: "Since both have exactly 3 elements, they share the same cardinality and are equivalent (A ↔ B).",
+                explanationAm: "ሁለቱም ሴቶች እኩል 3 አባላት ስላሏቸው የአባላት ብዛታቸው እኩል በመሆኑ ተመጣጣኝ (equivalent) ሴቶች ይባላሉ።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "The set of elements belonging to A, to B, or to both is called the ________ of A and B.",
+                questionAm: "በሴት A ወይም በሴት B ወይም በሁለቱም ውስጥ የሚገኙትን ሁሉንም አባላት የያዘ ስብስብ የ A እና B ________ ይባላል።",
+                correctAnswer: "union",
+                altAnswers: ["union of sets", "ውህደት", "የሴቶች ውህደት"],
+                explanationEn: "According to Section 3.1, the union (A ∪ B) aggregates elements that belong to either or both sets.",
+                explanationAm: "በክፍል 3.1 መሠረት፣ በ A ወይም በ B ወይም በሁለቱም ውስጥ ያሉትን አባላት በሙሉ የሚያጠቃልለው ስብስብ ውህደት (union) ይባላል።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "The notation A ⊂ B is read as 'A is a ________ subset of B'.",
+                questionAm: "A ⊂ B የሚለው ምልክት 'A የ B ________ ንዑስ ሴት ነው' ተብሎ ይነበባል።",
+                correctAnswer: "proper",
+                altAnswers: ["proper subset", "ትክክለኛ", "ትክክለኛ ንዑስ ሴት"],
+                explanationEn: "The symbol ⊂ is specifically reserved for a proper subset where B has extra elements.",
+                explanationAm: "⊂ የሚለው ምልክት ትክክለኛ ንዑስ ሴትን (proper subset) ለመግለጽ ያገለግላል።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "To enclose the members of a set in roster form, curly ________ are used.",
+                questionAm: "የአንድን ሴት አባላት በዝርዝር መልክ ለመግለጽ የ ________ ምልክት ጥቅም ላይ ይውላል። (ቅንፍ / braces)",
+                correctAnswer: "braces",
+                altAnswers: ["curly braces", "ቅንፍ", "ቅንፎች"],
+                explanationEn: "Standard roster notation uses braces '{}' to enclose set elements separated by commas.",
+                explanationAm: "አባላትን ለመክበብና ለመግለጽ የቅንፍ ምልክት '{}' (braces) ጥቅም ላይ ይውላል።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "The intersection of two sets A and B is represented symbolically as ________. (Type A intersection B symbol, e.g. 'A n B' or 'A ∩ B')",
+                questionAm: "የሁለት ሴቶች A እና B መገናኛ በምልክት ________ ተብሎ ይወከላል። (e.g. 'A n B' or 'A ∩ B')",
+                correctAnswer: "A ∩ B",
+                altAnswers: ["AnB", "A n B", "A intersection B", "A \cap B"],
+                explanationEn: "The symbol ∩ represents intersection, thus the intersection of A and B is A ∩ B.",
+                explanationAm: "መገናኛ በምልክት ∩ ስለሚወከል የ A እና B መገናኛ A ∩ B ተብሎ ይጻፋል።"
+            },
+            {
+                type: "blank",
+                section: "Fill in the Blanks Part",
+                points: 1,
+                questionEn: "A set is mathematically defined as a collection of ________ objects.",
+                questionAm: "ሴት በሂሳብ ትምህርት ውስጥ በትክክል ________ የሆኑ ነገሮች ስብስብ ተብሎ ይገለጻል።",
+                correctAnswer: "well-defined",
+                altAnswers: ["well defined", "በትክክል የተገለጹ", "የተገለጹ"],
+                explanationEn: "The term 'well-defined' means there is no ambiguity on whether an object belongs to the set or not.",
+                explanationAm: "በትክክል የተገለጹ (well-defined) ማለት አንድ ነገር የሴቱ አባል መሆን ወይም አለመሆኑን በግልጽ መለየት የሚያስችል መመዘኛ ያለው ማለት ነው።"
+            },
+
+            // ================= 35 MULTIPLE CHOICE ITEMS (Q26 - Q60) =================
+            // Subsets / Formulas (Q26-Q30)
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If set A = {x, y, z}, what is the total number of possible subsets that can be formed from A?",
+                questionAm: "ሴት A = {x, y, z} ቢሆን፣ ከዚህ ሴት ሊፈጠሩ የሚችሉ ጠቅላላ የንዑስ ሴቶች (subsets) ብዛት ስንት ነው?",
+                options: ["8", "3", "6", "9"], // Option A (index 0) is correct
+                correctAnswer: "8",
+                explanationEn: "The formula for the number of subsets of a finite set with n elements is 2ⁿ. Since n = 3, 2³ = 8.",
+                explanationAm: "የንዑስ ሴቶች ብዛት ቀመር 2ⁿ ነው። እዚህ ጋር n = 3 ስለሆነ፣ 2³ = 8 ንዑስ ሴቶች ይኖራሉ።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Given the set A = {1, 2}, which of the following lists all the proper subsets of A?",
+                questionAm: "ሴት A = {1, 2} ቢሰጥ፣ ከሚከተሉት ውስጥ የ A ን ትክክለኛ ንዑስ ሴቶች (proper subsets) በሙሉ የያዘው የትኛው ነው?",
+                options: ["Ø, {1}, {2}, {1, 2}", "Ø, {1}, {2}", "{1}, {2}", "{1, 2}"], // Option B (index 1) is correct
+                correctAnswer: "Ø, {1}, {2}",
+                explanationEn: "Proper subsets include all subsets of A except the set A itself. Thus: Ø, {1}, and {2}.",
+                explanationAm: "ትክክለኛ ንዑስ ሴቶች (proper subsets) ማለት ከራሱ ከሴቱ በስተቀር ያሉትን ንዑስ ሴቶች በሙሉ የያዘ ነው (ባዶ ሴትን ጨምሮ)። ስለዚህ፦ Ø, {1}, {2} ናቸው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A ⊆ B and B ⊆ A, what must be true about the relationship between A and B?",
+                questionAm: "A ⊆ B እና B ⊆ A ከሆኑ፣ በ A እና B መካከል ስላለው ግንኙነት ምን ማለት ይቻላል?",
+                options: ["A is a proper subset of B", "A and B are disjoint sets", "A = B", "A ↔ B but A ≠ B"], // Option C (index 2) is correct
+                correctAnswer: "A = B",
+                explanationEn: "By definition, two sets A and B are equal (A = B) if and only if they are subsets of each other.",
+                explanationAm: "በህግ መሠረት፣ ሁለት ሴቶች እርስ በርስ ንዑስ ሴት ከሆኑ (A ⊆ B እና B ⊆ A) ሁለቱ ሴቶች እኩል ናቸው (A = B)።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Let A = {2, 4, 6} and B = {6, 4, 2}. Which of the following statements is mathematically FALSE?",
+                questionAm: "A = {2, 4, 6} እና B = {6, 4, 2} ይሁን। ከሚከተሉት መግለጫዎች ውስጥ በሂሳብ ህግ ስህተት (FALSE) የሆነው የትኛው ነው?",
+                options: ["A = B", "A ⊆ B", "A ↔ B", "A ⊂ B"], // Option D (index 3) is correct
+                correctAnswer: "A ⊂ B",
+                explanationEn: "A and B are equal, containing identical elements. Therefore, A cannot be a *proper* subset of B (A ⊂ B is false because B does not contain any extra element).",
+                explanationAm: "A እና B እኩል ሴቶች ናቸው። ስለዚህ A የ B *ትክክለኛ* ንዑስ ሴት (A ⊂ B) ሊሆን አይችልም፣ ምክንያቱም B ላይ ምንም ተጨማሪ አባል የለም።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Determine the cardinality (number of elements) of the set A = {x ∈ ℕ : 5 < x < 6} where ℕ is the set of natural numbers.",
+                questionAm: "A = {x ∈ ℕ : 5 < x < 6} የሴት A አባላት ብዛት (cardinality) ስንት ነው? (ℕ የተፈጥሮ ቁጥሮች ስብስብ ነው)",
+                options: ["0", "1", "5", "Infinite"], // Option A (index 0) is correct
+                correctAnswer: "0",
+                explanationEn: "There is no natural number strictly between 5 and 6. Therefore, set A is empty, and its cardinality is 0.",
+                explanationAm: "በ 5 እና በ 6 መካከል የሚገኝ ምንም የተፈጥሮ ቁጥር የለም። ስለዚህ ሴቱ ባዶ ነው፣ የአባላት ብዛቱም 0 ነው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If a finite set has n elements, what is the formula to calculate the total number of its proper subsets?",
+                questionAm: "አንድ ውስን ሴት n አባላት ቢኖሩት፣ ጠቅላላ የትክክለኛ ንዑስ ሴቶች (proper subsets) ብዛቱን ለማግኘት የምንጠቀመው ቀመር የትኛው ነው?",
+                options: ["2ⁿ", "2ⁿ - 1", "2ⁿ⁺¹", "2ⁿ - 2"], // Option B (index 1) is correct
+                correctAnswer: "2ⁿ - 1",
+                explanationEn: "The number of all subsets is 2ⁿ. Since a proper subset excludes the set itself, we subtract 1, giving the formula 2ⁿ - 1.",
+                explanationAm: "ጠቅላላ የንዑስ ሴቶች ብዛት 2ⁿ ነው። ትክክለኛ ንዑስ ሴቶች ደግሞ ራሱን ሴቱን ስለሚቀንሱ 1 ይቀነሳል፣ ቀመሩም 2ⁿ - 1 ይሆናል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Let A = {Ø, {Ø}}. How many elements does set A contain?",
+                questionAm: "A = {Ø, {Ø}} ይሁን። ሴት A ስንት አባላት አሉት?",
+                options: ["0", "1", "2", "3"], // Option C (index 2) is correct
+                correctAnswer: "2",
+                explanationEn: "The set A contains exactly two elements: the first is the empty set Ø, and the second is the set containing the empty set {Ø}.",
+                explanationAm: "ሴት A ሁለት አባላት አሉት፦ የመጀመሪያው ባዶ ሴት Ø ሲሆን፣ ሁለተኛው ባዶ ሴትን የያዘው ሴት {Ø} ነው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Which of the following is equivalent to the set A = {'m', 'a', 't', 'h'}?",
+                questionAm: "ከሚከተሉት ውስጥ ከሴት A = {'m', 'a', 't', 'h'} ጋር ተመጣጣኝ (equivalent) የሆነው የትኛው ነው?",
+                options: ["{'m', 'a', 't'}", "{'m', 'a', 't', 'h', 's'}", "{'m', 'a'}", "{'h', 'o', 'p', 'e'}"], // Option D (index 3) is correct
+                correctAnswer: "{'h', 'o', 'p', 'e'}",
+                explanationEn: "Set A has a cardinality of 4. The set {'h', 'o', 'p', 'e'} also has 4 elements, making them equivalent.",
+                explanationAm: "ሴት A አራት አባላት አሉት። {'h', 'o', 'p', 'e'} የሚለውም እንዲሁ 4 አባላት ስላሉት ሁለቱ ተመጣጣኝ (equivalent) ናቸው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A ∩ B = A, which of the following relations is always true?",
+                questionAm: "A ∩ B = A ከሆኑ፣ ከሚከተሉት ግንኙነቶች ውስጥ ሁልጊዜም እውነት የሆነው የትኛው ነው?",
+                options: ["A ⊆ B", "B ⊆ A", "A and B are disjoint", "A = Ø"], // Option A (index 0) is correct
+                correctAnswer: "A ⊆ B",
+                explanationEn: "If the intersection of A and B yields set A itself, it mathematically implies every element of A must be in B. Thus, A ⊆ B.",
+                explanationAm: "የ A እና B መገናኛ (A ∩ B) ራሱን A የሚሰጥ ከሆነ፣ የ A አባላት በሙሉ በ B ውስጥ ይገኛሉ ማለት ነው፣ ስለዚህ A ⊆ B ይሆናል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A ∪ B = A, which of the following relations must be true?",
+                questionAm: "A ∪ B = A ከሆኑ፣ ከሚከተሉት ግንኙነቶች ውስጥ የግድ እውነት መሆን ያለበት የትኛው ነው?",
+                options: ["A ⊆ B", "B ⊆ A", "A = B", "A ∩ B = Ø"], // Option B (index 1) is correct
+                correctAnswer: "B ⊆ A",
+                explanationEn: "If merging A and B results in set A, then B cannot contain any elements outside of A. Hence, B is a subset of A (B ⊆ A).",
+                explanationAm: "A እና B ሲደመሩ (A ∪ B) ራሱን A የሚሰጡ ከሆነ፣ በ B ውስጥ ያሉት አባላት በሙሉ በ A ውስጥ አሉ ማለት ነው፣ ስለዚህ B ⊆ A ይሆናል።"
+            },
+
+            // Nested Sets Notations (Q36-Q40)
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Let A = {1, 2, {3, 4}}. Which of the following statements is mathematically true?",
+                questionAm: "A = {1, 2, {3, 4}} ቢሆን፣ ከሚከተሉት መግለጫዎች ውስጥ እውነት የሆነው የትኛው ነው?",
+                options: ["{3, 4} ⊆ A", "3 ∈ A", "{3, 4} ∈ A", "4 ∈ A"], // Option C (index 2) is correct
+                correctAnswer: "{3, 4} ∈ A",
+                explanationEn: "The object {3, 4} is an element listed directly inside set A. Thus, {3, 4} ∈ A is true.",
+                explanationAm: "{3, 4} የሚለው ስብስብ በሴት A ውስጥ እንደ አንድ አባል ተቀምጧል። ስለዚህ {3, 4} ∈ A እውነት ነው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Using the same set A = {1, 2, {3, 4}}, which of the following is FALSE?",
+                questionAm: "በዚያው በሴት A = {1, 2, {3, 4}} መሠረት፣ ሐሰት (FALSE) የሆነው የትኛው ነው?",
+                options: ["1 ∈ A", "2 ∈ A", "{{3, 4}} ⊆ A", "3 ∈ A"], // Option D (index 3) is correct
+                correctAnswer: "3 ∈ A",
+                explanationEn: "The number 3 is nested inside the inner element set {3, 4} and is not a direct element of A. Thus, 3 ∈ A is false.",
+                explanationAm: "ቁጥር 3 በሴት A ውስጥ በቀጥታ አልተቀመጠም (ያለው በቅንፍ {3, 4} ውስጥ ነው)። ስለዚህ 3 ∈ A የሚለው ሐሰት ነው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A is the set of all even integers and B is the set of all odd integers, what is A ∩ B?",
+                questionAm: "A የሁሉም ሙሉ የኢቭን (even) ቁጥሮች ስብስብ ቢሆን እና B የሁሉም ኦድ (odd) ቁጥሮች ስብስብ ቢሆን፣ A ∩ B ምን ይሆናል?",
+                options: ["The empty set Ø", "The set of all integers", "{0}", "None of the above"], // Option A (index 0) is correct
+                correctAnswer: "The empty set Ø",
+                explanationEn: "No integer can be both even and odd simultaneously. Therefore, their intersection has no elements and is the empty set.",
+                explanationAm: "ማንኛውም ሙሉ ቁጥር በአንድ ጊዜ ኢቭን እና ኦድ ሊሆን አይችልም። ስለዚህ የጋራ አባል ስለሌላቸው መገናኛቸው ባዶ ሴት (Ø) ይሆናል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "Let A = {1, 3, 5, 7} and B = {2, 3, 5, 8}. What is A ∪ B?",
+                questionAm: "A = {1, 3, 5, 7} እና B = {2, 3, 5, 8} ከሆኑ፣ A ∪ B የትኛው ነው?",
+                options: ["{3, 5}", "{1, 2, 3, 5, 7, 8}", "{1, 2, 3, 4, 5, 6, 7, 8}", "{1, 7, 2, 8}"], // Option B (index 1) is correct
+                correctAnswer: "{1, 2, 3, 5, 7, 8}",
+                explanationEn: "The union combines all elements from both sets, eliminating duplicates. This gives {1, 2, 3, 5, 7, 8}.",
+                explanationAm: "ውህደት (union) ማለት ሁለቱንም ሴቶች ያለ ምንም ድግግሞሽ ማጣመር ነው። ስለዚህ {1, 2, 3, 5, 7, 8} ይሆናል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "For any arbitrary set A, which of the following represents A ∩ Ø?",
+                questionAm: "ለማንኛውም ሴት A፣ የ A ∩ Ø ውጤት ምን ይሆናል?",
+                options: ["A", "{Ø}", "Ø", "A ∪ Ø"], // Option C (index 2) is correct
+                correctAnswer: "Ø",
+                explanationEn: "Since the empty set Ø has no elements, there can be no shared elements between A and Ø. The intersection is therefore Ø.",
+                explanationAm: "ባዶ ሴት (Ø) ምንም አባል ስለሌለው፣ ከማንኛውም ሴት A ጋር የጋራ አባል ሊኖረው አይችልም። ስለዚህ መገናኛቸው ባዶ ሴት (Ø) ይሆናል።"
+            },
+
+            // Basic Properties (Q41-Q45)
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "For any set A, what is the result of the operation A ∪ A?",
+                questionAm: "ለማንኛውም ሴት A፣ የ A ∪ A ውጤት ምን ይሆናል?",
+                options: ["Ø", "2A", "{A}", "A"], // Option D (index 3) is correct
+                correctAnswer: "A",
+                explanationEn: "Merging a set with itself results in the exact same set, known as the idempotent law of union.",
+                explanationAm: "አንድን ሴት ከራሱ ጋር ማዋሃድ ራሱን ሴት ይሰጣል። ይህም የውህደት አይደምፖተንት (idempotent) ህግ ይባላል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A = {p, o, s, t} and B = {s, t, o, p}, what is the exact relation between A and B?",
+                questionAm: "A = {p, o, s, t} እና B = {s, t, o, p} ከሆኑ፣ በ A እና B መካከል ያለው ግንኙነት ምንድነው?",
+                options: ["They are equal and therefore equivalent", "They are disjoint", "They are equivalent but not equal", "A is a proper subset of B"], // Option A (index 0) is correct
+                correctAnswer: "They are equal and therefore equivalent",
+                explanationEn: "Both sets contain the exact same four letters. Order of elements does not matter, so they are equal (A = B) and equivalent.",
+                explanationAm: "ሁለቱም ሴቶች ተመሳሳይ አራት ፊደላትን የያዙ ናቸው። በቅደም-ተከተል መለያየታቸው ስለማይወስን እኩል ናቸው፣ እኩል ከሆኑ ደግሞ ተመጣጣኝም ናቸው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "What is the union of the set of all rational numbers and the set of all irrational numbers?",
+                questionAm: "የሁሉም ራሽናል (rational) ቁጥሮች እና ኢራሽናል (irrational) ቁጥሮች ስብስብ ውህደት ውጤት ምንድነው?",
+                options: ["The set of integers", "The set of real numbers", "The empty set Ø", "The set of natural numbers"], // Option B (index 1) is correct
+                correctAnswer: "The set of real numbers",
+                explanationEn: "By definition, the set of Real Numbers is composed of the union of all rational and irrational numbers.",
+                explanationAm: "የሪል ቁጥሮች (Real numbers) ስብስብ የሚሠራው ከራሽናል እና ኢራሽናል ቁጥሮች ውህደት ነው።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If A ⊂ B and B ⊂ C, which of the following is a direct logical consequence?",
+                questionAm: "A ⊂ B እና B ⊂ C ከሆኑ፣ ከሚከተሉት ውስጥ ቀጥተኛ አመክንዮአዊ ውጤት የሆነው የትኛው ነው?",
+                options: ["A = C", "C ⊂ A", "A ⊂ C", "A and C are disjoint"], // Option C (index 2) is correct
+                correctAnswer: "A ⊂ C",
+                explanationEn: "Proper subset relations are transitive. If every element of A is in B, and every element of B is in C, then A is a proper subset of C.",
+                explanationAm: "የንዑስ ሴትነት ባህሪ ተላላፊ (transitive) ነው። A የ B ንዑስ ሴት ከሆነ፣ B ደግሞ የ C ንዑስ ሴት ከሆነ፣ A የ C ትክክለኛ ንዑስ ሴት (A ⊂ C) ይሆናል።"
+            },
+            {
+                type: "choice",
+                section: "Multiple Choice Part",
+                points: 1,
+                questionEn: "If the intersection of two sets A and B is empty (A ∩ B = Ø), the sets are said to be:",
+                questionAm: "የሁለት ሴቶች A እና B መገናኛ ባዶ ከሆነ (A ∩ B = Ø)፣ ሴቶቹ ምን ይባላሉ?",
+                options: ["equal", "equivalent", "proper", "disjoint"], // Option D (index 3) is correct
+                correctAnswer: "disjoint",
+                explanationEn: "Disjoint sets are sets that share absolutely no elements in common, meaning A ∩ B = Ø.",
+                explanationAm: "ምንም የጋራ አባል የሌላቸው ሁለት ሴቶች መለያይ (disjoint) ሴቶች ይባላሉ፣ መገናኛቸውም ባዶ ነው።"
+            },
+
+            // ================= VENN DIAGRAM SCENARIOS (Q46 - Q60) =================
+            // Venn Scenario 1 (Q46-Q49):
+            // Universal set U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+            // Circle A = {2, 3, 5, 7}
+            // Circle B = {1, 3, 5, 7, 9}
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 1",
+                points: 1,
+                hasVenn: true,
+                vennA: [2, 3, 5, 7],
+                vennB: [1, 3, 5, 7, 9],
+                vennU: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                questionEn: "<strong>Venn Diagram Scenario 1:</strong> Consider a Venn diagram with Universal set U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, containing Circle A = {2, 3, 5, 7} and Circle B = {1, 3, 5, 7, 9}. Which elements lie in the overlapping region (intersection A ∩ B)?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 1፦</strong> ዩኒቨርሳል ሴት U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} ሆኖ፣ በውስጡ Circle A = {2, 3, 5, 7} እና Circle B = {1, 3, 5, 7, 9} ቢይዝ፣ በመሀል መጋጠሚያው (A ∩ B) ላይ የሚገኙት ቁጥሮች የትኞቹ ናቸው?",
+                options: ["{3, 5, 7}", "{1, 2, 9}", "{2}", "{4, 6, 8, 10}"], // Option A (index 0) is correct
+                correctAnswer: "{3, 5, 7}",
+                explanationEn: "The elements shared simultaneously by both A and B are 3, 5, and 7.",
+                explanationAm: "በሁለቱም ክበቦች (A እና B) ውስጥ በጋራ የሚገኙት ቁጥሮች 3፣ 5 እና 7 ናቸው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 1",
+                points: 1,
+                hasVenn: true,
+                vennA: [2, 3, 5, 7],
+                vennB: [1, 3, 5, 7, 9],
+                vennU: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                questionEn: "<strong>Venn Diagram Scenario 1:</strong> Using the same configuration, which elements are located strictly inside circle A but outside circle B?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 1፦</strong> በዚያው መግለጫ መሠረት፣ በክበብ A ውስጥ ብቻ (ከክበብ B ውጭ) የሚገኘው ቁጥር የትኛው ነው?",
+                options: ["{1, 9}", "{2}", "{3, 5, 7}", "{4, 6, 8, 10}"], // Option B (index 1) is correct
+                correctAnswer: "{2}",
+                explanationEn: "The element in A but not in B is 2. (i.e. A - B = {2}).",
+                explanationAm: "በክበብ A ውስጥ ብቻ የሚገኘውና በ B ውስጥ የሌለው ቁጥር 2 ብቻ ነው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 1",
+                points: 1,
+                hasVenn: true,
+                vennA: [2, 3, 5, 7],
+                vennB: [1, 3, 5, 7, 9],
+                vennU: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                questionEn: "<strong>Venn Diagram Scenario 1:</strong> Which elements lie outside both circles but remain inside the rectangular boundary of the universal set U?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 1፦</strong> ከሁለቱም ክበቦች ውጭ ነገር ግን በዩኒቨርሳል ሴት U (አራት ማዕዘኑ) ውስጥ የሚገኙት ቁጥሮች የትኞቹ ናቸው?",
+                options: ["{1, 2, 9}", "{3, 5, 7}", "{4, 6, 8, 10}", "Ø"], // Option C (index 2) is correct
+                correctAnswer: "{4, 6, 8, 10}",
+                explanationEn: "The elements in U that are not in A or B are 4, 6, 8, and 10.",
+                explanationAm: "በ A ወይም በ B ክበብ ውስጥ የሌሉና ውጭ የተረፉት ቁጥሮች 4፣ 6፣ 8 እና 10 ናቸው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 1",
+                points: 1,
+                hasVenn: true,
+                vennA: [2, 3, 5, 7],
+                vennB: [1, 3, 5, 7, 9],
+                vennU: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                questionEn: "<strong>Venn Diagram Scenario 1:</strong> What is the total number of elements represented inside the combined region of both circles (A ∪ B)?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 1፦</strong> በሁለቱም ክበቦች ውህደት (A ∪ B) ውስጥ የሚገኙት ጠቅላላ የአባላት ብዛት ስንት ነው?",
+                options: ["4", "5", "9", "6"], // Option D (index 3) is correct
+                correctAnswer: "6",
+                explanationEn: "A ∪ B = {1, 2, 3, 5, 7, 9}, which contains exactly 6 elements.",
+                explanationAm: "የ A እና B ውህደት (A ∪ B) = {1, 2, 3, 5, 7, 9} ሲሆን፣ ብዛቱም 6 ነው።"
+            },
+
+            // Venn Scenario 2 (Q50-Q53):
+            // 50 Students surveyed.
+            // Circle M (Music Only) = 15
+            // Circle S (Sports Only) = 20
+            // Overlap (Both) = 10
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 2",
+                points: 1,
+                questionEn: "<strong>Venn Diagram Scenario 2:</strong> In a survey of 50 students, a Venn diagram shows circle M (students playing music) and circle S (students playing sports). There are 15 students in circle M only, 20 in circle S only, and 10 in the overlapping region. How many students in total play music?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 2፦</strong> በ 50 ተማሪዎች ላይ በተደረገ ጥናት የሙዚቃ ክበብ M እና የስፖርት ክበብ S በቬን ዲያግራም ተገልጸዋል። 15 ተማሪዎች ሙዚቃ ብቻ፣ 20 ስፖርት ብቻ፣ እና 10 ተማሪዎች በሁለቱም መጋጠሚያ ውስጥ ቢገኙ፣ ጠቅላላ ሙዚቃ የሚጫወቱ ተማሪዎች ብዛት ስንት ነው?",
+                options: ["25", "15", "35", "45"], // Option A (index 0) is correct
+                correctAnswer: "25",
+                explanationEn: "Total music = (Music only) + (Overlap) = 15 + 10 = 25.",
+                explanationAm: "ጠቅላላ ሙዚቃ = (ሙዚቃ ብቻ) + (በጋራ) = 15 + 10 = 25 ተማሪዎች።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 2",
+                points: 1,
+                questionEn: "<strong>Venn Diagram Scenario 2:</strong> Under the same student survey (15 M-only, 20 S-only, 10 overlap), how many students play either music or sports (or both)?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 2፦</strong> በዚያው ጥናት መሠረት፣ ሙዚቃ ወይም ስፖርት (ወይም ሁለቱንም) የሚጫወቱ ተማሪዎች ብዛት ስንት ነው?",
+                options: ["35", "45", "10", "50"], // Option B (index 1) is correct
+                correctAnswer: "45",
+                explanationEn: "This represents M ∪ S = 15 + 20 + 10 = 45 students.",
+                explanationAm: "ይህ የሁለቱን ውህደት (M ∪ S) ይወክላል፦ 15 + 20 + 10 = 45 ተማሪዎች።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 2",
+                points: 1,
+                questionEn: "<strong>Venn Diagram Scenario 2:</strong> Out of the 50 students surveyed, how many students do not participate in music or sports?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 2፦</strong> ከተጠኑት 50 ተማሪዎች መካከል በስፖርትም በሙዚቃም ውስጥ የሌሉ (ከሁለቱም ክበቦች ውጭ ያሉ) ተማሪዎች ብዛት ስንት ነው?",
+                options: ["10", "15", "5", "0"], // Option C (index 2) is correct
+                correctAnswer: "5",
+                explanationEn: "Non-participants = Total - (M ∪ S) = 50 - 45 = 5.",
+                explanationAm: "በምንም ያልተሳተፉ = ጠቅላላ - (M ∪ S) = 50 - 45 = 5 ተማሪዎች።"
+            },
+            {
+                type: "choice",
+                section: "Venn Diagram Scenario 2",
+                points: 1,
+                questionEn: "<strong>Venn Diagram Scenario 2:</strong> How many students play sports but not music?",
+                questionAm: "<strong>የቬን ዲያግራም ሁኔታ 2፦</strong> ስፖርት ብቻ የሚጫወቱ ነገር ግን ሙዚቃ የማይጫወቱ ተማሪዎች ብዛት ስንት ነው?",
+                options: ["30", "10", "15", "20"], // Option D (index 3) is correct
+                correctAnswer: "20",
+                explanationEn: "This is represented by the 'Sports only' region, which explicitly has 20 students.",
+                explanationAm: "ይህ 'ስፖርት ብቻ' በሚለው ክበብ የተወከለው ነው፣ እሱም 20 ተማሪዎች ናቸው።"
+            },
+
+            // Visual Concept Identification (Q54-Q60)
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "In a Venn diagram, if we shade the region belonging to circle A only and the region belonging to circle B only, what type of elements are we highlighting?",
+                questionAm: "በቬን ዲያግራም ላይ የ A ብቻ እና የ B ብቻ ክልሎችን ብንቀባ (የመሀል መጋጠሚያውን ትተን)፣ የትኞቹን አባላት እየለየን ነው?",
+                options: ["Elements that belong to exactly one of the sets", "Elements in both sets (A ∩ B)", "The entire Universal set", "Disjoint subsets only"], // Option A (index 0) is correct
+                correctAnswer: "Elements that belong to exactly one of the sets",
+                explanationEn: "Shading 'A only' and 'B only' targets elements belonging to exactly one set, excluding their shared intersection.",
+                explanationAm: "የ A ብቻ እና የ B ብቻ ክልል መቀባት ማለት በአንዱ ብቻ ውስጥ የሚገኙትን መምረጥ ማለት ነው (የጋራ መገናኛቸውን ሳይጨምር)።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "If two sets X and Y are disjoint, how would they be drawn in a standard Venn diagram?",
+                questionAm: "ሁለት ሴቶች X እና Y መለያይ (disjoint) ከሆኑ፣ በቬን ዲያግራም ላይ እንዴት ይሳላሉ?",
+                options: ["As one circle drawn completely inside another", "As two completely separate, non-overlapping circles", "As intersecting circles with a shaded middle region", "As concentric circles sharing a center"], // Option B (index 1) is correct
+                correctAnswer: "As two completely separate, non-overlapping circles",
+                explanationEn: "Disjoint sets have no elements in common, meaning they do not share any coordinate space and are drawn completely separated.",
+                explanationAm: "መለያይ ሴቶች ምንም የጋራ አባል ስለሌላቸው በምስል ሲገለጹ ሳይነካኩ ተነጣጥለው ይሳላሉ።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "Let U = {1, 2, 3, 4, 5} be the universal set, with A = {1, 2, 3} and B = {3, 4, 5}. What is the set containing elements of U that belong to neither A nor B?",
+                questionAm: "U = {1, 2, 3, 4, 5} ዩኒቨርሳል ሴት ቢሆን፣ A = {1, 2, 3} እና B = {3, 4, 5} ቢሆኑ፣ በ A ውስጥም በ B ውስጥም የሌለው አባል የትኛው ነው?",
+                options: ["{3}", "{1, 2, 4, 5}", "The empty set Ø", "{1, 5}"], // Option C (index 2) is correct
+                correctAnswer: "The empty set Ø",
+                explanationEn: "The union A ∪ B = {1, 2, 3, 4, 5}, which is exactly equal to U. Thus, there are no elements remaining outside both sets.",
+                explanationAm: "የሁለቱ ውህደት A ∪ B = {1, 2, 3, 4, 5} ሲሆን ይህ ራሱ ከ U ጋር እኩል ነው። ስለዚህ ውጭ የሚቀር ምንም አባል የለም (ባዶ ሴት Ø)።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "If set A has 5 elements and set B has 3 elements, what is the maximum possible number of elements that could be in the intersection A ∩ B?",
+                questionAm: "ሴት A 5 አባላት ቢኖሩት እና B 3 አባላት ቢኖሩት፣ በመገናኛቸው (A ∩ B) ውስጥ ሊኖር የሚችለው ከፍተኛው የአባላት ብዛት ስንት ነው?",
+                options: ["5", "8", "15", "3"], // Option D (index 3) is correct
+                correctAnswer: "3",
+                explanationEn: "The intersection cannot contain more elements than the smaller set. Therefore, the maximum elements in A ∩ B is the size of B, which is 3.",
+                explanationAm: "የሁለት ሴቶች መገናኛ ከትንሽየው ሴት የበለጠ አባል ሊኖረው አይችልም። ስለዚህ ከፍተኛው መገናኛ የ B ብዛት (3) ነው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "If set A has 5 elements and set B has 3 elements, what is the minimum possible number of elements that could be in the union A ∪ B?",
+                questionAm: "ሴት A 5 አባላት ቢኖሩት እና B 3 አባላት ቢኖሩት፣ በውህደታቸው (A ∪ B) ውስጥ ሊኖር የሚችለው ዝቅተኛው የአባላት ብዛት ስንት ነው?",
+                options: ["5", "3", "8", "2"], // Option A (index 0) is correct
+                correctAnswer: "5",
+                explanationEn: "The union is minimized when the smaller set is completely contained within the larger set. Thus, the minimum size is the size of set A, which is 5.",
+                explanationAm: "ውህደቱ በጣም አነስተኛ የሚሆነው ትንሹ ሴት በትልቁ ሴት ውስጥ ሙሉ በሙሉ ሲካተት ነው። ስለዚህ አነስተኛው የውህደት ብዛት የ A ብዛት (5) ነው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "Which of the following is the most mathematically accurate description of the empty set?",
+                questionAm: "ከሚከተሉት ውስጥ ስለ ባዶ ሴት (empty set) በጣም ትክክለኛ የሆነው የሂሳብ መግለጫ የትኛው ነው?",
+                options: ["A set containing the number 0", "A set containing no elements", "A set containing the symbol Ø as an element", "A set with infinite elements"], // Option B (index 1) is correct
+                correctAnswer: "A set containing no elements",
+                explanationEn: "An empty set is defined strictly as a collection that contains zero members or elements.",
+                explanationAm: "ባዶ ሴት ማለት ምንም ዓይነት አባል ወይም አካል የሌለው ሴት ማለት ነው።"
+            },
+            {
+                type: "choice",
+                section: "Venn Visuals Part",
+                points: 1,
+                questionEn: "If set A is represented in a Venn diagram as a circle drawn completely inside the circle representing set B, what is the mathematical relationship?",
+                questionAm: "በቬን ዲያግራም ላይ የክበብ A ስዕል ሙሉ በሙሉ በክበብ B ውስጥ ተስሎ ቢገኝ፣ በሁለቱ መካከል ያለው የሂሳብ ግንኙነት ምንድነው?",
+                options: ["B ⊆ A", "A and B are disjoint", "A ⊆ B", "A = B"], // Option C (index 2) is correct
+                correctAnswer: "A ⊆ B",
+                explanationEn: "A circle drawn fully inside another represents that every point (element) of the inner set A is also inside the outer set B, meaning A ⊆ B.",
+                explanationAm: "አንድ ክበብ በሌላው ውስጥ ሙሉ በሙሉ መሳሉ የሚያሳየው የውስጠኛው ሴት አባላት በሙሉ በውጭኛው ውስጥ መገኘታቸውን ነው፣ ይህም A ⊆ B ማለት ነው።"
+            }
+        ];
+
+        // Start the exam, check user inputs
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const idInput = document.getElementById('student-id').value.trim();
+            const errorAlert = document.getElementById('error-alert');
+
+            if (!nameInput || !idInput) {
+                errorAlert.classList.remove('hidden');
+                document.getElementById('alert-text').innerText = "Examinee Name and Student ID are strictly required to start the exam.";
+                return;
+            }
+
+            errorAlert.classList.add('hidden');
+            studentName = nameInput;
+            studentID = idInput;
+
+            // Update Header Display info
+            document.getElementById('user-display').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${studentName} (${studentID})`;
+
+            // Toggle Visual States
+            document.getElementById('registration-panel').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+
+            // Set Up Navigation Matrix Indicators
+            renderMatrixNavigation();
+            loadQuestion(0);
+        }
+
+        function renderMatrixNavigation() {
+            const grid = document.getElementById('matrix-grid');
+            grid.innerHTML = "";
+
+            for (let i = 0; i < 60; i++) {
+                const cell = document.createElement('button');
+                cell.id = `matrix-cell-${i}`;
+                cell.className = `h-10 w-full text-xs font-extrabold rounded-lg border transition duration-150 flex items-center justify-center cursor-pointer ${getMatrixCellClass(i)}`;
+                cell.innerText = i + 1;
+                cell.onclick = () => {
+                    loadQuestion(i);
+                };
+                grid.appendChild(cell);
+            }
+        }
+
+        function getMatrixCellClass(index) {
+            if (index === currentQuestionIndex) {
+                return "bg-blue-600 text-white border-blue-700 shadow-sm ring-2 ring-blue-300";
+            }
+            const status = questionStatuses[index];
+            if (status === 'correct') {
+                return "bg-emerald-500 text-white border-emerald-600";
+            } else if (status === 'incorrect') {
+                return "bg-rose-500 text-white border-rose-600";
+            } else if (status === 'skipped') {
+                return "bg-amber-400 text-slate-900 border-amber-500";
+            }
+            return "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+        }
+
+        function loadQuestion(index) {
+            if (index < 0 || index >= 60) return;
+            currentQuestionIndex = index;
+            const q = quizDatabase[index];
+
+            // Re-render Navigation Grid to show active border
+            renderMatrixNavigation();
+
+            // Set Badge labels
+            document.getElementById('question-index-badge').innerText = `Q - ${index + 1}`;
+            document.getElementById('question-category-badge').innerText = q.section;
+
+            // Handle Skip vs Next label state
+            const btnSkip = document.getElementById('btn-skip');
+            if (attemptsCount[index] > 0) {
+                btnSkip.classList.add('hidden');
+                document.getElementById('question-score-status').innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-lock"></i> Locked</span>`;
+            } else {
+                btnSkip.classList.remove('hidden');
+                document.getElementById('question-score-status').innerHTML = `<span class="text-slate-400 font-bold"><i class="fa-solid fa-lock-open"></i> Active Selection</span>`;
+            }
+
+            // Populate Questions markup
+            const container = document.getElementById('question-text-container');
+            container.innerHTML = `
+                <div class="space-y-1">
+                    <p class="text-base md:text-lg font-bold text-slate-800 leading-snug">${q.questionEn}</p>
+                    <p class="text-sm md:text-base font-medium text-slate-500 italic leading-snug">${q.questionAm}</p>
+                </div>
+            `;
+
+            // Draw Venn diagrams if current question contains simulated visual data
+            drawVennDiagram(q);
+
+            // Populate Interactive options/Inputs
+            renderInputControls(q, index);
+
+            // Hide/Show Feedback panel
+            const feedbackPanel = document.getElementById('feedback-panel');
+            if (attemptsCount[index] > 0) {
+                showFeedback(q, index);
+            } else {
+                feedbackPanel.classList.add('hidden');
+            }
+
+            // Handle Back Button Visibility
+            const btnBack = document.getElementById('btn-back');
+            if (index === 0) {
+                btnBack.classList.add('invisible');
+            } else {
+                btnBack.classList.remove('invisible');
+            }
+
+            // Handle Next vs Submit Button Visibility at endpoint
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+            if (index === 59) {
+                btnNext.classList.add('hidden');
+                btnSubmit.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnSubmit.classList.add('hidden');
+            }
+
+            // Update overall score tracking bars
+            updateProgressStats();
+        }
+
+        function drawVennDiagram(q) {
+            const vennContainer = document.getElementById('venn-diagram-container');
+            if (!q.hasVenn) {
+                vennContainer.classList.add('hidden');
+                return;
+            }
+
+            vennA_elements = q.vennA || [];
+            vennB_elements = q.vennB || [];
+            vennU_elements = q.vennU || [];
+
+            // Calculate intersection
+            const intersection = vennA_elements.filter(x => vennB_elements.includes(x));
+            const aOnly = vennA_elements.filter(x => !vennB_elements.includes(x));
+            const bOnly = vennB_elements.filter(x => !vennA_elements.includes(x));
+            const uOnly = vennU_elements.filter(x => !vennA_elements.includes(x) && !vennB_elements.includes(x));
+
+            vennContainer.classList.remove('hidden');
+            vennContainer.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">Simulated Venn Diagram</p>
+                    <svg width="280" height="180" class="bg-white rounded-lg border border-slate-200 shadow-inner">
+                        <!-- Universal Boundary Rectangle -->
+                        <rect x="5" y="5" width="270" height="170" fill="none" stroke="#64748b" stroke-width="2" rx="4" />
+                        <text x="15" y="20" font-family="sans-serif" font-size="12" font-weight="bold" fill="#475569">U</text>
+                        
+                        <!-- Circle A -->
+                        <circle cx="110" cy="95" r="50" fill="rgba(59, 130, 246, 0.08)" stroke="#3b82f6" stroke-width="2" />
+                        <text x="70" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563eb">Set A</text>
+                        
+                        <!-- Circle B -->
+                        <circle cx="170" cy="95" r="50" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="2" />
+                        <text x="190" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#059669">Set B</text>
+
+                        <!-- Elements Inside A Only -->
+                        <text x="85" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">${aOnly.join(', ')}</text>
+                        
+                        <!-- Elements Inside B Only -->
+                        <text x="180" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#064e3b">${bOnly.join(', ')}</text>
+                        
+                        <!-- Elements in Overlapping Intersection -->
+                        <text x="132" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#4338ca">${intersection.join(', ')}</text>
+                        
+                        <!-- Elements outside both A and B but in U -->
+                        <text x="25" y="150" font-family="sans-serif" font-size="12" font-weight="bold" fill="#64748b">${uOnly.join(', ')}</text>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function renderInputControls(q, index) {
+            const panel = document.getElementById('options-panel');
+            panel.innerHTML = "";
+
+            const isLocked = attemptsCount[index] > 0;
+
+            if (q.type === 'matching' || q.type === 'choice') {
+                q.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-full text-left p-4 rounded-xl border font-semibold flex items-center justify-between transition-all duration-150 ${getOptionStyle(opt, q, index)}`;
+                    btn.disabled = isLocked;
+                    btn.onclick = () => {
+                        registerAnswer(opt, index);
+                    };
+
+                    let icon = `<span class="h-5 w-5 rounded-full border border-slate-300 flex items-center justify-center bg-white"><span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></span>`;
+                    if (userAnswers[index] === opt) {
+                        if (isLocked) {
+                            if (opt === q.correctAnswer) {
+                                icon = `<i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>`;
+                            } else {
+                                icon = `<i class="fa-solid fa-circle-xmark text-rose-500 text-xl"></i>`;
+                            }
+                        } else {
+                            icon = `<span class="h-5 w-5 rounded-full border border-blue-600 flex items-center justify-center bg-blue-50"><span class="h-2.5 w-2.5 rounded-full bg-blue-600"></span></span>`;
+                        }
+                    } else if (isLocked && opt === q.correctAnswer) {
+                        icon = `<i class="fa-solid fa-circle-check text-emerald-500 text-xl animate-bounce"></i>`;
+                    }
+
+                    btn.innerHTML = `
+                        <span class="flex-grow">${opt}</span>
+                        ${icon}
+                    `;
+                    panel.appendChild(btn);
+                });
+            } else if (q.type === 'true_false') {
+                const options = ["True", "False"];
+                options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-full text-left p-4 rounded-xl border font-bold flex items-center justify-between transition-all duration-150 ${getOptionStyle(opt, q, index)}`;
+                    btn.disabled = isLocked;
+                    btn.onclick = () => {
+                        registerAnswer(opt, index);
+                    };
+
+                    let icon = `<span class="h-5 w-5 rounded-full border border-slate-300 flex items-center justify-center bg-white"></span>`;
+                    if (userAnswers[index] === opt) {
+                        if (isLocked) {
+                            if (opt === q.correctAnswer) {
+                                icon = `<i class="fa-solid fa-check-double text-emerald-500 text-lg"></i>`;
+                            } else {
+                                icon = `<i class="fa-solid fa-xmark text-rose-500 text-lg"></i>`;
+                            }
+                        } else {
+                            icon = `<span class="h-5 w-5 rounded-full border border-blue-600 bg-blue-600 flex items-center justify-center text-white text-[10px]"><i class="fa-solid fa-check"></i></span>`;
+                        }
+                    } else if (isLocked && opt === q.correctAnswer) {
+                        icon = `<i class="fa-solid fa-check text-emerald-500 text-lg"></i>`;
+                    }
+
+                    btn.innerHTML = `
+                        <span>${opt}</span>
+                        ${icon}
+                    `;
+                    panel.appendChild(btn);
+                });
+            } else if (q.type === 'blank') {
+                const form = document.createElement('div');
+                form.className = "space-y-3";
+                
+                const input = document.createElement('input');
+                input.type = "text";
+                input.id = `blank-input-${index}`;
+                input.placeholder = "Type your answer here...";
+                input.className = `w-full px-4 py-3 border rounded-xl outline-none transition font-semibold text-slate-800 ${isLocked ? 'bg-slate-100 border-slate-300' : 'focus:ring-1 focus:ring-blue-500 focus:border-blue-500'}`;
+                input.disabled = isLocked;
+                
+                if (userAnswers[index] !== null) {
+                    input.value = userAnswers[index];
+                }
+
+                // Press enter key listener support
+                input.addEventListener("keypress", function(event) {
+                    if (event.key === "Enter" && !isLocked) {
+                        event.preventDefault();
+                        submitBlankAnswer(index);
+                    }
+                });
+
+                const submitBtn = document.createElement('button');
+                submitBtn.className = `w-full sm:w-auto bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl transition flex items-center justify-center gap-2 ${isLocked ? 'hidden' : ''}`;
+                submitBtn.innerHTML = `<span>Verify Response</span> <i class="fa-solid fa-square-check"></i>`;
+                submitBtn.onclick = () => {
+                    submitBlankAnswer(index);
+                };
+
+                form.appendChild(input);
+                form.appendChild(submitBtn);
+                panel.appendChild(form);
+
+                if (isLocked) {
+                    // Highlight input outline if locked
+                    const isCorrect = checkBlankCorrectness(userAnswers[index], q);
+                    input.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500');
+                }
+            }
+        }
+
+        // Determine background classes for options
+        function getOptionStyle(opt, q, index) {
+            const isLocked = attemptsCount[index] > 0;
+            const selected = userAnswers[index] === opt;
+
+            if (isLocked) {
+                if (selected) {
+                    if (opt === q.correctAnswer) {
+                        return "bg-emerald-50 border-emerald-500 text-emerald-900 shadow-sm correct-animate";
+                    } else {
+                        return "bg-rose-50 border-rose-400 text-rose-900 shadow-sm";
+                    }
+                } else if (opt === q.correctAnswer) {
+                    return "bg-emerald-50/50 border-emerald-300 text-emerald-800";
+                }
+                return "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed";
+            } else {
+                if (selected) {
+                    return "bg-blue-50 border-blue-500 text-blue-900 shadow-sm";
+                }
+                return "bg-white hover:bg-slate-50 border-slate-200 text-slate-700 cursor-pointer hover:shadow-sm";
+            }
+        }
+
+        // Check Fill-in-the-blank answer validation
+        function checkBlankCorrectness(userVal, q) {
+            if (!userVal) return false;
+            const cleaned = userVal.trim().toLowerCase();
+            const correctCleaned = q.correctAnswer.toLowerCase();
+            
+            if (cleaned === correctCleaned) return true;
+            if (q.altAnswers) {
+                return q.altAnswers.some(alt => alt.toLowerCase() === cleaned);
+            }
+            return false;
+        }
+
+        // Register multiple choice/matching/true-false response
+        function registerAnswer(answerStr, index) {
+            if (attemptsCount[index] > 0) return; // Answer locked
+            
+            userAnswers[index] = answerStr;
+            attemptsCount[index] = 1;
+
+            const q = quizDatabase[index];
+            if (answerStr === q.correctAnswer) {
+                questionStatuses[index] = 'correct';
+            } else {
+                questionStatuses[index] = 'incorrect';
+            }
+
+            // Lock input controls and show bilingual feedback
+            loadQuestion(index);
+        }
+
+        // Register blank verification check
+        function submitBlankAnswer(index) {
+            const inputField = document.getElementById(`blank-input-${index}`);
+            if (!inputField) return;
+
+            const val = inputField.value.trim();
+            if (!val) return;
+
+            userAnswers[index] = val;
+            attemptsCount[index] = 1;
+
+            const q = quizDatabase[index];
+            if (checkBlankCorrectness(val, q)) {
+                questionStatuses[index] = 'correct';
+            } else {
+                questionStatuses[index] = 'incorrect';
+            }
+
+            loadQuestion(index);
+        }
+
+        function showFeedback(q, index) {
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('hidden');
+
+            const isCorrect = questionStatuses[index] === 'correct';
+
+            let statusBanner = "";
+            if (isCorrect) {
+                statusBanner = `
+                    <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm md:text-base mb-3">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <span>Correct Response / ትክክለኛ ምላሽ!</span>
+                    </div>
+                `;
+                feedbackPanel.className = "animate-fade-in bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-6 shadow-sm";
+            } else {
+                statusBanner = `
+                    <div class="flex items-center gap-2 text-rose-700 font-extrabold text-sm md:text-base mb-3">
+                        <i class="fa-solid fa-circle-xmark text-xl animate-bounce"></i>
+                        <span>Incorrect Response / የተሳሳተ ምላሽ!</span>
+                    </div>
+                    <div class="text-xs font-bold text-slate-700 mb-2">
+                        Correct Answer Key: <span class="bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded text-emerald-800 font-mono text-sm">${q.correctAnswer}</span>
+                    </div>
+                `;
+                feedbackPanel.className = "animate-fade-in bg-rose-50/50 border border-rose-100 rounded-2xl p-5 mb-6 shadow-sm";
+            }
+
+            feedbackPanel.innerHTML = `
+                ${statusBanner}
+                <div class="space-y-3 pt-3 border-t border-slate-200/60 text-xs md:text-sm text-slate-600 leading-relaxed">
+                    <div>
+                        <span class="font-extrabold text-slate-700 block mb-0.5"><i class="fa-solid fa-language text-blue-500"></i> English Explanation:</span>
+                        <p>${q.explanationEn}</p>
+                    </div>
+                    <div class="pt-2 border-t border-dotted border-slate-200">
+                        <span class="font-bold text-slate-500 block mb-0.5"><i class="fa-solid fa-language text-indigo-400"></i> Amharic Explanation (የአማርኛ ማብራሪያ)፦</span>
+                        <p class="italic">${q.explanationAm}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Navigation skip question
+        function skipQuestion() {
+            if (attemptsCount[currentQuestionIndex] === 0) {
+                questionStatuses[currentQuestionIndex] = 'skipped';
+            }
+            nextQuestion();
+        }
+
+        // Navigate forward
+        function nextQuestion() {
+            if (currentQuestionIndex < 59) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        // Navigate backward
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function updateProgressStats() {
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+            let unanswered = 0;
+
+            for (let i = 0; i < 60; i++) {
+                const status = questionStatuses[i];
+                if (status === 'correct') correct++;
+                else if (status === 'incorrect') incorrect++;
+                else if (status === 'skipped') skipped++;
+                else unanswered++;
+            }
+
+            const answeredTotal = correct + incorrect;
+            const completedPercentage = Math.round((answeredTotal / 60) * 100);
+
+            // Update Progress indicator values
+            document.getElementById('score-fraction').innerText = `${correct}/60 Correct`;
+            
+            const correctBar = document.getElementById('progress-indicator-correct');
+            const incorrectBar = document.getElementById('progress-indicator-incorrect');
+            
+            correctBar.style.width = `${(correct / 60) * 100}%`;
+            incorrectBar.style.width = `${(incorrect / 60) * 100}%`;
+
+            document.getElementById('pct-label').innerText = `${completedPercentage}% Completed`;
+        }
+
+        function triggerQuizCompletion() {
+            // Confirm with student before finishing
+            let unansweredCount = 0;
+            for (let i = 0; i < 60; i++) {
+                if (attemptsCount[i] === 0) unansweredCount++;
+            }
+
+            if (unansweredCount > 0) {
+                // Highlight with beautiful in-app feedback overlay or notification banner
+                // We'll jump them back to view unanswered elements or allow direct completion
+                const proceed = confirm(`Warning: You have ${unansweredCount} unanswered questions remaining. Do you wish to finalize and submit the exam anyway?`);
+                if (!proceed) return;
+            }
+
+            compileAnalytics();
+        }
+
+        // Build comprehensive statistical charts
+        function compileAnalytics() {
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+
+            for (let i = 0; i < 60; i++) {
+                const status = questionStatuses[i];
+                if (status === 'correct') correct++;
+                else if (status === 'incorrect') incorrect++;
+                else skipped++;
+            }
+
+            const scorePct = Math.round((correct / 60) * 100);
+
+            // Hide Quiz Section and Show Result dashboard
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultsPanel = document.getElementById('results-panel');
+            resultsPanel.classList.remove('hidden');
+
+            // Set chart markers
+            document.getElementById('chart-score-fraction').innerText = `${correct}/60`;
+            document.getElementById('chart-score-pct').innerText = `${scorePct}%`;
+
+            // Adjust stroke Dash Array on Score Circle Ring (radius=60, circumference ≈ 377)
+            const ring = document.getElementById('score-ring');
+            const offset = 377 - (377 * correct) / 60;
+            ring.style.strokeDashoffset = offset;
+
+            // Set Credentials details
+            document.getElementById('result-student-name').innerText = studentName;
+            document.getElementById('result-student-id').innerText = studentID;
+
+            // Set Grade badges
+            const badge = document.getElementById('result-badge');
+            if (scorePct >= 90) {
+                badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+                badge.innerText = "Excellent Achievement / በጣም ምርጥ!";
+            } else if (scorePct >= 75) {
+                badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200";
+                badge.innerText = "High Distinction / ከፍተኛ ውጤት!";
+            } else if (scorePct >= 50) {
+                badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200";
+                badge.innerText = "Pass Standard / ማለፊያ ውጤት";
+            } else {
+                badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200";
+                badge.innerText = "Below Minimum / ድጋሚ መፈተን ያስፈልጋል";
+            }
+
+            // Set numbers stats block
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-incorrect').innerText = incorrect;
+            document.getElementById('stat-skipped').innerText = skipped;
+
+            // Populate table breakdown for detailed academic audit
+            populateTeacherAudit();
+        }
+
+        // Inject analytical question grid matrix
+        function populateTeacherAudit() {
+            const tbody = document.getElementById('audit-table-body');
+            tbody.innerHTML = "";
+
+            quizDatabase.forEach((q, idx) => {
+                const userAns = userAnswers[idx] || "— (Skipped)";
+                const status = questionStatuses[idx];
+                
+                let badgeClass = "";
+                let badgeIcon = "";
+                if (status === 'correct') {
+                    badgeClass = "bg-emerald-100 text-emerald-800 border border-emerald-200";
+                    badgeIcon = `<i class="fa-solid fa-circle-check text-emerald-600"></i> Correct`;
+                } else if (status === 'incorrect') {
+                    badgeClass = "bg-rose-100 text-rose-800 border border-rose-200";
+                    badgeIcon = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> Incorrect`;
+                } else {
+                    badgeClass = "bg-amber-100 text-amber-800 border border-amber-200";
+                    badgeIcon = `<i class="fa-solid fa-angles-right text-amber-600"></i> Skipped`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition duration-100";
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-800">Q-${idx + 1}</td>
+                    <td class="p-4 font-medium text-slate-500">${q.section}</td>
+                    <td class="p-4 font-semibold text-slate-700 truncate max-w-[150px]">${userAns}</td>
+                    <td class="p-4 font-mono text-slate-600">${q.correctAnswer}</td>
+                    <td class="p-4 text-center">
+                        <span class="px-2.5 py-1 rounded-full font-bold text-[10px] flex items-center justify-center gap-1.5 ${badgeClass}">
+                            ${badgeIcon}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function sendScoreEmail() {
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+
+            for (let i = 0; i < 60; i++) {
+                const status = questionStatuses[i];
+                if (status === 'correct') correct++;
+                else if (status === 'incorrect') incorrect++;
+                else skipped++;
+            }
+
+            const scorePct = Math.round((correct / 60) * 100);
+
+            // Constructing detailed content body for the mail
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Set Theory Exam Scorecard - ${studentName} (ID: ${studentID})`);
+            
+            let bodyText = `ACADEMIC SCORECARD REPORT\n`;
+            bodyText += `=========================\n`;
+            bodyText += `Student Full Name: ${studentName}\n`;
+            bodyText += `Student ID Number: ${studentID}\n`;
+            bodyText += `Final Grade: ${correct} / 60 Marks (${scorePct}% Accuracy)\n\n`;
+            bodyText += `EFFICIENCY ANALYSIS:\n`;
+            bodyText += `-------------------\n`;
+            bodyText += `- Correct Responses: ${correct}\n`;
+            bodyText += `- Incorrect Responses: ${incorrect}\n`;
+            bodyText += `- Unanswered / Skipped: ${skipped}\n\n`;
+            bodyText += `DETAILED AUDIT BREAKDOWN:\n`;
+            bodyText += `------------------------\n`;
+
+            quizDatabase.forEach((q, idx) => {
+                const userAns = userAnswers[idx] || "Unanswered/Skipped";
+                const isCorrect = questionStatuses[idx] === 'correct';
+                bodyText += `Q-${idx + 1}: [${isCorrect ? '✓ CORRECT' : '✗ INCORRECT'}] - Your Answer: "${userAns}" | Solution Key: "${q.correctAnswer}"\n`;
+            });
+
+            bodyText += `\nSubmitted securely via the Set Theory Assessment Hub.`;
+            const body = encodeURIComponent(bodyText);
+
+            // Safe clipboard copying fallback before triggering mailto client
+            const dummy = document.createElement('textarea');
+            dummy.value = bodyText;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+
+            // Trigger mailto client
+            window.location.href = `mailto:${teacherEmail}?subject=${subject}&body=${body}`;
+        }
+
+        function toggleTeacherConsole() {
+            const consoleBox = document.getElementById('teacher-console');
+            const btn = document.getElementById('btn-toggle-dashboard');
+            
+            if (consoleBox.classList.contains('hidden')) {
+                consoleBox.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> <span>Hide Question Matrix Review</span>`;
+                consoleBox.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                consoleBox.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-chart-line"></i> <span>Show Question Matrix Review</span>`;
+            }
+        }
+
+        // RESET Exam state safely
+        function resetQuiz() {
+            const confirmReset = confirm("Are you sure you want to restart the exam? All active responses and current scores will be cleared.");
+            if (!confirmReset) return;
+
+            studentName = "";
+            studentID = "";
+            currentQuestionIndex = 0;
+            userAnswers = Array(60).fill(null);
+            questionStatuses = Array(60).fill('unvisited');
+            attemptsCount = Array(60).fill(0);
+
+            // Reset inputs
+            document.getElementById('student-name').value = "";
+            document.getElementById('student-id').value = "";
+            document.getElementById('user-display').innerHTML = `Ready to Start`;
+
+            // Reset viewpanels
+            document.getElementById('results-panel').classList.add('hidden');
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('teacher-console').classList.add('hidden');
+            document.getElementById('registration-panel').classList.remove('hidden');
+        }
+
+        window.onload = function () {
+            // Document completely loaded. Application stands ready.
+        };
+    </script>
+</body>
+</html>
